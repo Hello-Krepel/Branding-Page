@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Custom mobile and web apps illustration">
+  <defs>
+    <radialGradient id="bg-apps" cx="50%" cy="48%" r="65%">
+      <stop offset="0%" stop-color="#3C2415"/>
+      <stop offset="100%" stop-color="#28160B"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg-apps)"/>
+
+  <!-- Floating background accent card (top-left) -->
+  <rect x="128" y="182" width="144" height="108" rx="10" fill="#0F1B33"/>
+  <rect x="120" y="174" width="144" height="108" rx="10" fill="#DCC9A6" stroke="#0F1B33" stroke-width="3.5"/>
+  <rect x="136" y="192" width="64" height="14" rx="7" fill="#A46F3E" stroke="#0F1B33" stroke-width="2.5"/>
+  <rect x="136" y="218" width="112" height="12" rx="4" fill="#FAF3E3" stroke="#0F1B33" stroke-width="2.5"/>
+  <rect x="136" y="240" width="82" height="12" rx="4" fill="#FAF3E3" stroke="#0F1B33" stroke-width="2.5"/>
+  <circle cx="238" cy="199" r="10" fill="#C89B45" stroke="#0F1B33" stroke-width="2.5"/>
+
+  <!-- Main Tablet Frame -->
+  <rect x="218" y="114" width="332" height="360" rx="22" fill="#0F1B33"/>
+  <rect x="206" y="102" width="332" height="360" rx="22" fill="#FAF3E3" stroke="#0F1B33" stroke-width="4"/>
+  <!-- Tablet top status bar -->
+  <rect x="206" y="102" width="332" height="38" rx="22" fill="#0F1B33"/>
+  <rect x="206" y="124" width="332" height="16" fill="#0F1B33"/>
+  <circle cx="232" cy="121" r="5" fill="#DCC9A6"/>
+  <circle cx="250" cy="121" r="5" fill="#C89B45"/>
+  <rect x="342" y="116" width="60" height="10" rx="5" fill="#A46F3E"/>
+
+  <!-- Tablet interior layout -->
+  <rect x="230" y="160" width="284" height="86" rx="10" fill="#A46F3E" stroke="#0F1B33" stroke-width="3"/>
+  <rect x="248" y="178" width="116" height="50" rx="6" fill="#3B2416" stroke="#0F1B33" stroke-width="2.5"/>
+  <rect x="380" y="178" width="114" height="14" rx="5" fill="#FAF3E3" stroke="#0F1B33" stroke-width="2"/>
+  <rect x="380" y="202" width="84" height="10" rx="4" fill="#DCC9A6"/>
+  <rect x="380" y="218" width="64" height="10" rx="4" fill="#DCC9A6"/>
+
+  <!-- Modular app tiles inside tablet -->
+  <rect x="230" y="264" width="134" height="92" rx="10" fill="#DCC9A6" stroke="#0F1B33" stroke-width="3"/>
+  <circle cx="262" cy="296" r="16" fill="#C89B45" stroke="#0F1B33" stroke-width="2.5"/>
+  <rect x="246" y="324" width="96" height="12" rx="4" fill="#0F1B33"/>
+  <rect x="230" y="372" width="134" height="64" rx="10" fill="#F0E6D2" stroke="#0F1B33" stroke-width="3"/>
+  <!-- Toggle switch inside tablet -->
+  <rect x="248" y="392" width="52" height="24" rx="12" fill="#0F1B33"/>
+  <circle cx="288" cy="404" r="8" fill="#C89B45"/>
+  <rect x="312" y="398" width="38" height="12" rx="4" fill="#A46F3E"/>
+
+  <!-- Overlapping Mobile Phone (right) -->
+  <rect x="444" y="204" width="196" height="314" rx="26" fill="#0F1B33"/>
+  <rect x="432" y="192" width="196" height="314" rx="26" fill="#FAF3E3" stroke="#0F1B33" stroke-width="4"/>
+  <!-- Phone top notch / speaker -->
+  <rect x="504" y="206" width="52" height="8" rx="4" fill="#0F1B33"/>
+  <!-- Phone hero card -->
+  <rect x="452" y="232" width="156" height="84" rx="12" fill="#C89B45" stroke="#0F1B33" stroke-width="3"/>
+  <rect x="468" y="248" width="76" height="14" rx="5" fill="#FAF3E3" stroke="#0F1B33" stroke-width="2"/>
+  <rect x="468" y="272" width="124" height="10" rx="4" fill="#0F1B33"/>
+  <rect x="468" y="290" width="90" height="10" rx="4" fill="#3B2416"/>
+  <!-- Phone action rows -->
+  <rect x="452" y="332" width="156" height="44" rx="10" fill="#DCC9A6" stroke="#0F1B33" stroke-width="2.8"/>
+  <circle cx="474" cy="354" r="10" fill="#0F1B33"/>
+  <rect x="494" y="348" width="92" height="12" rx="4" fill="#3B2416"/>
+
+  <rect x="452" y="388" width="156" height="44" rx="10" fill="#F0E6D2" stroke="#0F1B33" stroke-width="2.8"/>
+  <circle cx="474" cy="410" r="10" fill="#A46F3E" stroke="#0F1B33" stroke-width="2"/>
+  <rect x="494" y="404" width="84" height="12" rx="4" fill="#0F1B33"/>
+
+  <!-- Phone bottom CTA pill -->
+  <rect x="472" y="450" width="116" height="32" rx="16" fill="#0F1B33"/>
+  <rect x="492" y="462" width="76" height="8" rx="4" fill="#FAF3E3"/>
+
+  <!-- Spark accents -->
+  <path d="M622 142 L628 164 L650 170 L628 176 L622 198 L616 176 L594 170 L616 164 Z" fill="#DCC9A6" stroke="#0F1B33" stroke-width="2.5"/>
+  <path d="M168 380 L172 394 L186 398 L172 402 L168 416 L164 402 L150 398 L164 394 Z" fill="#C89B45" stroke="#0F1B33" stroke-width="2"/>
+</svg>

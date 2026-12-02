@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Krepel – Software that works for everyday life</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='320 105 235 295'%3E%3Cpath fill='%230F1B33' d='M332 157 L355 133 L379 133 L379 370 L332 370 Z'/%3E%3Cpath fill='%230F1B33' d='M475 133 L545 113 L452 251 L387 251 Z'/%3E%3Cpath fill='%23C79842' d='M387 251 L452 251 L545 389 L475 370 Z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
@@ -26,7 +27,7 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--navy:#F3E8D2}}
 :root[data-theme="dark"]{--navy:#F3E8D2}
 *,*::before,*::after{box-sizing:inherit}
-html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+html{background:var(--bg);scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 @media (min-width:1500px){html{font-size:112.5%}}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1.125rem/1.65 var(--body)}
 a{color:inherit}
@@ -40,18 +41,26 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .mark{font:800 1.6rem var(--head);letter-spacing:-.03em;text-decoration:none;display:flex;align-items:center;gap:.6rem}
 .mark .kmark{height:2.2rem;width:auto;display:block}
 .mark span{font:600 1.05rem var(--head);letter-spacing:.32em;color:var(--navy)}
-nav{display:flex;gap:1.75rem;font:500 1rem var(--head)}
+nav{display:flex;flex-wrap:wrap;gap:.5rem 1.75rem;font:500 1rem var(--head)}
 nav a{text-decoration:none;padding:.25rem 0;border-bottom:2px solid transparent}
 nav a:hover{border-color:var(--husk)}
+.menu-btn{display:none;align-items:center;justify-content:center;flex-direction:column;gap:5px;width:2.75rem;height:2.75rem;padding:0;background:transparent;border:1.5px solid var(--line);border-radius:.7rem;color:var(--ink);cursor:pointer}
+.menu-btn span{display:block;width:1.25rem;height:2px;background:currentColor;border-radius:2px;transition:transform .2s,opacity .2s}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 
 /* hero */
 .hero{padding:clamp(2rem,6vw,5rem) 0 clamp(3rem,8vw,6rem)}
 .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(2rem,5vw,4rem);align-items:center}
 .hero h1{font-size:clamp(2.6rem,6.4vw,6.2rem);font-weight:800}
 .hero p{max-width:34rem;font-size:1.3rem;color:var(--mute);margin:1.5rem 0 2rem}
-.btn{display:inline-block;font:700 1rem var(--head);background:var(--shell-d);color:var(--flesh);padding:.95rem 1.6rem;border-radius:999px 999px 999px 4px;text-decoration:none;border:2px solid var(--shell-d)}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+.contact .actions{justify-content:center}
+.btn{display:inline-block;font:700 1rem var(--head);background:var(--shell-d);color:var(--flesh);padding:.95rem 1.6rem;border-radius:999px 999px 999px 4px;text-decoration:none;border:2px solid var(--shell-d);cursor:pointer}
 .btn:hover{background:var(--shell)}
-.btn.ghost{background:transparent;color:inherit;border-color:currentColor;margin-left:.75rem}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+#copy{min-width:13ch;text-align:center}
 .btn.ghost:hover{background:rgba(127,90,50,.15)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn:not(.ghost){background:var(--flesh);color:var(--shell-dd);border-color:var(--flesh)}:root:not([data-theme="light"]) .btn:not(.ghost):hover{background:var(--edge)}}
 .coco{width:100%;height:auto;max-width:210px;justify-self:center}
@@ -67,6 +76,11 @@ section{padding:clamp(3.5rem,8vw,6.5rem) 0}
 
 /* products */
 .products{background:var(--bg-2);border-block:1px solid var(--line)}
+.products-head{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center;margin-bottom:3rem}
+.products-head h2{font-size:clamp(2rem,4.5vw,3.4rem);font-weight:800}
+.products-head p{margin:1rem 0 0;color:var(--mute);max-width:30rem}
+.showcase{margin:0;border-radius:1.25rem;overflow:hidden;border:1px solid var(--line);background:var(--bg);box-shadow:0 12px 32px rgba(43,26,15,.08)}
+.showcase img{width:100%;height:auto;aspect-ratio:1376/768;display:block}
 .row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) auto;gap:1.5rem 2.5rem;padding:1.75rem 0;border-top:1px solid var(--line);align-items:baseline;transition:padding .25s}
 .row:last-of-type{border-bottom:1px solid var(--line)}
 .row:hover{padding-left:1rem}
@@ -81,11 +95,24 @@ section{padding:clamp(3.5rem,8vw,6.5rem) 0}
 .services::before{content:"";position:absolute;inset:0;opacity:.18;background:repeating-linear-gradient(100deg,transparent 0 7px,rgba(255,255,255,.5) 7px 8px,transparent 8px 19px,rgba(0,0,0,.6) 19px 20px)}
 .services .wrap{position:relative}
 .services .sec-head p,.services .col p{color:var(--deep-mute)}
-.cols{display:grid;grid-template-columns:repeat(3,1fr)}
-.col{padding:0 2rem;border-left:1px solid var(--deep-line)}
+.cols{display:grid;grid-template-columns:repeat(4,1fr)}
+.col{padding:0 1.75rem;border-left:1px solid var(--deep-line)}
 .col:first-child{padding-left:0;border-left:0}
+.col:last-child{padding-right:0}
+.col-img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:.9rem;border:1px solid var(--deep-line);margin-bottom:1.25rem;background:#28160B}
 .col h3{font-size:1.6rem;font-weight:700;margin-bottom:.8rem}
 .col p{margin:0}
+
+/* vision & mission */
+.vision{border-bottom:1px solid var(--line)}
+.vision-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.75rem,4vw,3.5rem);align-items:center}
+.vision-art{margin:0;border-radius:1.5rem;overflow:hidden;border:1px solid var(--line);background:var(--bg-2);box-shadow:0 12px 32px rgba(43,26,15,.08)}
+.vision-art img{width:100%;height:auto;aspect-ratio:960/540;display:block}
+.vm-cards{display:grid;gap:1.25rem}
+.vm-card{background:var(--bg-2);border:1px solid var(--line);border-left:4px solid var(--husk);border-radius:1rem;padding:1.5rem 1.75rem}
+.vm-card span{display:inline-block;font:700 .8rem var(--head);text-transform:uppercase;letter-spacing:.12em;color:var(--husk);margin-bottom:.45rem}
+.vm-card h3{font-size:1.45rem;font-weight:700;margin-bottom:.55rem}
+.vm-card p{margin:0;color:var(--mute)}
 
 /* shell and flesh */
 .pair{display:grid;grid-template-columns:1fr 1fr;border-radius:2rem;overflow:hidden;border:2px solid var(--shell-d)}
@@ -103,26 +130,41 @@ section{padding:clamp(3.5rem,8vw,6.5rem) 0}
 footer{padding:2rem 0;font-size:1rem;color:var(--mute)}
 footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 
+.hero .wrap>*, .sec-head>*, .products-head>*, .vision-grid>*, .cols>*, .pair>*, .row>*{min-width:0}
+@media (min-width:821px) and (max-width:1024px){
+  .cols{grid-template-columns:repeat(2,1fr)}
+  .col{padding:1.5rem 2rem;border-left:1px solid var(--deep-line);border-top:1px solid var(--deep-line)}
+  .col:nth-child(odd){padding-left:0;border-left:0}
+  .col:nth-child(even){padding-right:0}
+  .col:nth-child(-n+2){padding-top:0;border-top:0}
+}
 @media (max-width:820px){
-  .hero .wrap,.sec-head,.pair,.cols{grid-template-columns:1fr}
+  .hero .wrap,.sec-head,.products-head,.vision-grid,.pair,.cols{grid-template-columns:1fr}
   .coco{max-width:210px}
   .row{grid-template-columns:1fr;gap:.6rem}
+  .row:hover{padding-left:0}
   .row .tag{justify-self:start}
   .col{padding:1.5rem 0;border-left:0;border-top:1px solid var(--deep-line)}
   .col:first-child{border-top:0;padding-top:0}
-  nav{gap:1.1rem}
-  .btn.ghost{margin:.75rem 0 0}
+  .menu-btn{display:inline-flex}
+  nav{display:none;width:100%;flex-direction:column;gap:0;margin-top:.75rem;padding:.25rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  nav.open{display:flex}
+  nav a{padding:.8rem .25rem;border-bottom:1px solid var(--line)}
+  nav a:last-child{border-bottom:0}
+  nav a:hover{border-color:var(--line);color:var(--husk)}
 }
-@media (prefers-reduced-motion:reduce){.coco .ring{animation:none}html{scroll-behavior:auto}.row{transition:none}}
+@media (prefers-reduced-motion:reduce){.coco .ring{animation:none}html{scroll-behavior:auto}.row,.menu-btn span{transition:none}}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
     <a class="mark" href="#top"><svg class="kmark" viewBox="320 105 235 295" aria-hidden="true"><path class="lk-n" d="M332 157 L355 133 L379 133 L379 370 L332 370 Z"/><path class="lk-n" d="M475 133 L545 113 L452 251 L387 251 Z"/><path class="lk-g" d="M387 251 L452 251 L545 389 L475 370 Z"/></svg><span>KREPEL</span></a>
-    <nav aria-label="Main">
+    <button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav id="nav" aria-label="Main">
       <a href="#products">Products</a>
       <a href="#services">Services</a>
+      <a href="#vision">Vision</a>
       <a href="#approach">Approach</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -135,7 +177,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
     <div>
       <h1>Useful software for everyday life.</h1>
       <p>Krepel builds apps for everyday needs: getting around town, seeing a doctor, finding work, looking after family. We also build custom apps and websites for businesses that need them.</p>
-      <a class="btn" href="#products">See our products</a><a class="btn ghost" href="#contact">Request a custom project</a>
+      <div class="actions"><a class="btn" href="#products">See our products</a><a class="btn ghost" href="#contact">Request a custom project</a></div>
     </div>
     <svg class="coco" viewBox="300 100 270 410" role="img" aria-label="Krepel logo">
       <g class="ring r1" style="transform-origin:435px 300px"><path class="lk-n" d="M332 157 L355 133 L379 133 L379 370 L332 370 Z"/><path class="lk-n" d="M475 133 L545 113 L452 251 L387 251 Z"/><path class="lk-g" d="M387 251 L452 251 L545 389 L475 370 Z"/><text class="lk-n" x="449" y="485" text-anchor="middle" font-family="Bricolage Grotesque,Trebuchet MS,sans-serif" font-weight="600" font-size="45" letter-spacing="17">KREPEL</text></g>
@@ -145,9 +187,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 
 <section class="products" id="products">
   <div class="wrap">
-    <div class="sec-head">
-      <h2>What we’re growing</h2>
-      <p>Six products, each built around one real daily problem. All are in development.</p>
+    <div class="products-head">
+      <div>
+        <h2>What we’re growing</h2>
+        <p>Six products, each built around one real daily problem. All are in development.</p>
+      </div>
+      <figure class="showcase">
+        <img src="images/products-showcase.jpg" width="1376" height="768" alt="Editorial illustration of Krepel’s everyday software suite covering local bus travel, healthcare booking, career learning, elder companion care, daily journaling, and AI API key tools" loading="lazy" decoding="async">
+      </figure>
     </div>
     <div>
       <div class="row"><div><h3>D’s Bus</h3><small>Travel</small></div><p>Book seats on local buses without queuing or guessing the timing.</p><span class="tag">In development</span></div>
@@ -164,13 +211,40 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 <section class="services" id="services">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Need something built for your business?</h2>
-      <p>Alongside our own products, we take on custom work. Tell us what your business needs and we will build it.</p>
+      <h2>Need help building and growing your business?</h2>
+      <p>Alongside our own products, we take on client work—from custom software to digital marketing. Tell us what your business needs and we will help make it happen.</p>
     </div>
     <div class="cols">
-      <div class="col"><h3>Custom apps</h3><p>Mobile and web apps designed around how your customers and staff actually work.</p></div>
-      <div class="col"><h3>Websites</h3><p>Company and business websites that explain what you do and make it easy to get in touch.</p></div>
-      <div class="col"><h3>Web pages</h3><p>Focused pages for a launch, an offer or an event, ready when you need them.</p></div>
+      <div class="col"><img class="col-img" src="images/service-apps.svg" width="800" height="600" alt="Illustration of custom mobile and web apps" loading="lazy" decoding="async"><h3>Custom apps</h3><p>Mobile and web apps designed around how your customers and staff actually work.</p></div>
+      <div class="col"><img class="col-img" src="images/service-websites.jpg" width="1200" height="896" alt="Illustration of custom business websites" loading="lazy" decoding="async"><h3>Websites</h3><p>Company and business websites that explain what you do and make it easy to get in touch.</p></div>
+      <div class="col"><img class="col-img" src="images/service-webpages.jpg" width="1200" height="896" alt="Illustration of focused landing and event web pages" loading="lazy" decoding="async"><h3>Web pages</h3><p>Focused pages for a launch, an offer or an event, ready when you need them.</p></div>
+      <div class="col"><img class="col-img" src="images/service-marketing.svg" width="800" height="600" alt="Illustration of digital marketing analytics and outreach" loading="lazy" decoding="async"><h3>Digital marketing</h3><p>Search, social and ad campaigns that help the right customers find and choose your business.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="vision" id="vision">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Where we’re headed</h2>
+      <p>Our vision and mission guide every product we launch and every business we help grow.</p>
+    </div>
+    <div class="vision-grid">
+      <figure class="vision-art">
+        <img src="images/vision-mission.svg" width="960" height="540" alt="Editorial illustration showing a rising horizon, a connected path, and digital community tools" loading="lazy" decoding="async">
+      </figure>
+      <div class="vm-cards">
+        <div class="vm-card">
+          <span>Our Vision</span>
+          <h3>Everyday technology that feels effortless</h3>
+          <p>A world where practical software makes daily essentials—commuting, healthcare, learning, and caring for family—simple for everyone, while giving local businesses the digital tools to thrive.</p>
+        </div>
+        <div class="vm-card">
+          <span>Our Mission</span>
+          <h3>Useful products, steady client growth</h3>
+          <p>To build reliable, plain-language apps for real everyday problems, and partner with businesses to craft custom software, websites, and digital marketing that deliver lasting results.</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -192,7 +266,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
   <div class="wrap">
     <h2>Let’s build something useful.</h2>
     <p>Tell us about your idea or your business. We will reply from our Krepel email.</p>
-    <a class="btn" href="mailto:support@krepel.in" target="_blank" rel="noopener">Email Krepel</a><button class="btn ghost" type="button" id="copy">Copy email</button>
+    <div class="actions"><a class="btn" href="mailto:support@krepel.in" target="_blank" rel="noopener">Email Krepel</a><button class="btn ghost" type="button" id="copy">Copy email</button></div>
     <p style="margin:1.5rem auto 0">Or write to <a id="addr" href="mailto:support@krepel.in" target="_blank" rel="noopener">support@krepel.in</a></p>
   </div>
 </section>
@@ -204,6 +278,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 <script>
 document.getElementById('copy').addEventListener('click',function(){var b=this,t='support@krepel.in';
 (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Copied'},function(){var r=document.createRange(),a=document.getElementById('addr');r.selectNodeContents(a);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Address selected'});});
+(function(){var btn=document.getElementById('menu-btn'),nav=document.getElementById('nav');
+function close(){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');}
+btn.addEventListener('click',function(){var o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o?'true':'false');});
+nav.addEventListener('click',function(e){if(e.target.tagName==='A')close();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){close();btn.focus();}});
+window.matchMedia('(min-width:821px)').addEventListener('change',function(e){if(e.matches)close();});
+})();
 </script>
 </body>
 </html>
